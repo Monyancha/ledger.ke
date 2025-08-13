@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-orange: #ff6900;
+  --primary-purple: #a33da1;
+  --deep-purple: #4c1d95;
+  --gradient-start: #a33da1;
+  --gradient-end: #ff6900;
+}
+
+/* styles/globals.css or any global stylesheet */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+body {
+  background-color: #f8fafc;
+  font-family: "Inter", sans-serif;
+}
+
+.chart-container {
+  /* border-radius: 20px; */
+  padding: 10px;
+  background: white;
+  /* box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); */
+  transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+  /* box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); */
+  transform: translateY(-2px);
+}
+
+.sidebar-active {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(163, 61, 161, 0.39);
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+}
+
+.gradient-sidebar {
+  background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.text-primary-orange {
+  color: var(--primary-orange);
+}
+
+.text-primary-purple {
+  color: var(--primary-purple);
+}
+
+.bg-primary-orange {
+  background-color: var(--primary-orange);
+}
+
+.bg-primary-purple {
+  background-color: var(--primary-purple);
+}
+
+.border-primary-orange {
+  border-color: var(--primary-orange);
+}
+
+.border-primary-purple {
+  border-color: var(--primary-purple);
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-end);
+}
+
+/* Responsive table */
+.responsive-table {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.responsive-table table {
+  min-width: 100%;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .responsive-table table {
+    font-size: 14px;
+  }
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .chart-container {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+}
+
+/* Horizontal scroll for tabs */
+.horizontal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 61, 161, 0.3) transparent;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 2px;
+}
